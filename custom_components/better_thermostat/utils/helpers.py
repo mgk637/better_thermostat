@@ -816,6 +816,16 @@ def configured_calibration_output(
         return None
 
 
+def calibration_output_writes_offset(output: CalibrationOutput | None) -> bool:
+    """Whether this calibration output commands the TRV's local offset.
+
+    Offset calibration and hybrid calibration both write
+    ``local_temperature_calibration``. Target-temperature and direct-valve
+    calibration leave that offset to the device.
+    """
+    return output in (CalibrationOutput.LOCAL_BASED, CalibrationOutput.HYBRID)
+
+
 def entity_uses_calibration_mode(
     bt: _CalibrationModeHost, entity_id: str, expected: CalibrationMode
 ) -> bool:

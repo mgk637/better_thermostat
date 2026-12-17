@@ -1,5 +1,17 @@
 # Better Thermostat
 
+## This fork
+
+This repository is [`mgk637/better_thermostat`](https://github.com/mgk637/better_thermostat), a fork of [KartoffelToby/better_thermostat](https://github.com/KartoffelToby/better_thermostat) v2.0.1. Existing `local_calibration_based` and `target_temp_based` settings behave as before. The fork adds **Hybrid** calibration.
+
+**Hybrid** (`hybrid`) writes the TRV's `local_temperature_calibration` offset up to the hardware limit, so the temperature on the TRV stays as close to the room temperature as the valve allows. Any difference past that limit is absorbed by shifting the target temperature. Offset-limit warnings stay quiet while that shift covers the overflow. A TRV with no working calibration offset uses target-temperature calibration for that TRV.
+
+### Install with HACS
+
+1. In HACS, open **Integrations**, then the three-dot menu, then **Custom repositories**.
+2. Add `https://github.com/mgk637/better_thermostat` and choose category **Integration**.
+3. Install **Better Thermostat** from HACS and restart Home Assistant.
+
 [![Active installations](https://badge.t-haber.de/badge/better_thermostat?kill_cache=1)](https://github.com/KartoffelToby/better_thermostat/)
 [![GitHub issues](https://img.shields.io/github/issues/KartoffelToby/better_thermostat?style=for-the-badge)](https://github.com/KartoffelToby/better_thermostat/issues)
 [![Version](https://img.shields.io/github/v/release/KartoffelToby/better_thermostat?style=for-the-badge&label=Version&color=009688)](https://github.com/KartoffelToby/better_thermostat/releases)
@@ -78,7 +90,7 @@ Built-in quirk fixes are included for 15+ popular models (`TRVZB`, `TRV-ZBT`, `S
 
 ## Quick Setup
 
-1. Install **Better Thermostat** via **HACS** (or copy `custom_components/better_thermostat` from the [latest release](https://github.com/KartoffelToby/better_thermostat/releases/latest)) and **restart Home Assistant**.
+1. Install **this fork** as a HACS custom repository (`https://github.com/mgk637/better_thermostat`, category Integration; see [This fork](#this-fork)) and **restart Home Assistant**.
 2. If a room has multiple window or door contacts, combine them first under **Settings → Devices & Services → Helpers → + Create Helper → Group → Binary sensor group**.
 3. Go to **Settings → Devices & Services → + Add Integration → Better Thermostat** and follow the [5-minute quickstart](https://better-thermostat.org/setup/getting-started/).
 4. Upgrading from version 1.9? Read [Upgrading from 1.9 to 2.0](https://better-thermostat.org/setup/upgrading-to-2-0/).
